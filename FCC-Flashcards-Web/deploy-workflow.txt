@@ -1,0 +1,34 @@
+name: Deploy FCC Flashcards
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare and validate FCC question banks
+        run: python3 prepare_pools.py
+      - name: Stage web app
+        run: |
+          mkdir public
+          cp index.html style.css app.js sw.js manifest.webmanifest icon-192.png icon-512.png public/
+          cp -r pools public/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
