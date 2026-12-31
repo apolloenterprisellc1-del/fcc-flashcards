@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#102e39"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><title>FCC Flashcards</title></head><body><main><header><span class="eyebrow">COMMERCIAL RADIO · EXAM PREP</span><h1>FCC Flashcards</h1><p>Learn. Review. Get licensed.</p></header><div id="status" role="status">Loading question banks…</div><section id="home" hidden><div id="subjects"></div><p class="small">Your progress stays on this device. No account, ads or analytics.</p><button class="sub" id="backup">Export progress</button><label class="sub import">Import progress<input id="restore" type="file" accept="application/json" hidden></label><details><summary>Sources & offline access</summary><p>Public FCC question pools (Element 3 and 9), converted with data from the <a href="https://github.com/ullbergm/fcc-commercial-trainer">FCC Commercial Radio Trainer</a>. Figure questions include original pool PDFs. Online setup is required; browser storage can be cleared by iOS.</p><button id="offline">Prepare offline access</button><p id="offlineStatus" role="status"></p></details></section><section id="study" hidden><button class="sub" id="back">← Subjects</button><div class="meta"><span id="modeLabel"></span><span id="count"></span></div><progress id="bar" max="100" value="0"></progress><article><p id="qid" class="eyebrow"></p><h2 id="question"></h2><a id="figure" target="_blank" rel="noopener" hidden>Open original FCC figure / PDF ↗</a><div id="choices"></div><div id="answer" hidden></div><button id="reveal">Reveal answer</button><div id="ratings" hidden><button id="miss" class="bad">✕ Missed</button><button id="know" class="good">✓ Knew it</button></div><button id="next" hidden>Next →</button></article></section><section id="result" hidden><h2>Session complete</h2><p id="summary"></p><div id="review"></div><button id="done">Back to subjects</button></section></main><script src="app.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102e39">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=2">
+<title>FCC Flashcards</title>
+</head>
+<body>
+<main>
+<header><div class="brand"><img src="icon-192.png" alt="" width="42" height="42"><div><p class="eyebrow">COMMERCIAL RADIO</p><h1>FCC Flashcards</h1></div><span class="version">2.0</span></div></header>
+<nav id="nav" aria-label="Main navigation" hidden><button data-tab="home" class="navbutton active">Study</button><button data-tab="history" class="navbutton">Exam tracker</button><button data-tab="settings" class="navbutton">Settings</button></nav>
+<p id="status" role="status">Loading question banks…</p>
+<section id="home" hidden><div id="subjects"></div></section>
+<section id="topics" hidden><button class="secondary back" id="topicBack">‹ Subjects</button><h2 id="topicsTitle"></h2><p id="topicsStats" class="muted"></p><label for="topicSearch" class="small">Find a topic</label><input id="topicSearch" type="search" placeholder="Topic number, group or keyword"><div id="topicsList"></div></section>
+<section id="study" hidden>
+ <div class="sessionhead"><button id="back" class="secondary">‹ Exit</button><span id="modeLabel"></span><span id="clock" class="muted"></span></div>
+ <div class="meta"><span id="count"></span><span id="answered"></span></div><progress id="bar" max="100" value="0"></progress>
+ <article class="questionCard"><div class="eyebrow" id="qid"></div><h2 id="question"></h2><a id="figure" target="_blank" rel="noopener" hidden>Original FCC figure / PDF ↗</a>
+ <div id="choices"></div><div id="answer" role="status" hidden></div>
+ <button class="primary full" id="reveal">Reveal answer</button>
+ <div id="ratings" class="actions" hidden><button id="miss" class="bad">Still learning</button><button id="know" class="good">I know it</button></div>
+ <div class="actions" id="studyControls"><button id="previous" class="secondary">‹ Previous</button><button id="next" class="primary">Next ›</button><button id="skip" class="secondary">Skip</button></div>
+ <div id="examControls" hidden><label for="jump" class="small">Jump to question</label><select id="jump"></select><div class="actions"><button id="flag" class="secondary">Flag question</button><button id="submitExam" class="primary">Submit exam</button></div></div>
+ </article>
+</section>
+<section id="result" hidden><div id="resultContent"></div></section>
+<section id="history" hidden><h2>Practice exam tracker</h2><div id="historyFilters" class="segmented" role="group" aria-label="Filter exam history"></div><div id="historyContent"></div></section>
+<section id="review" hidden><button class="secondary back" id="reviewBack">‹ Exam tracker</button><div id="reviewContent"></div></section>
+<section id="settings" hidden><h2>Settings</h2><div class="panel"><h3>Offline access</h3><p class="muted">Keep the question banks and original PDFs on this device. Browser storage can be cleared by iOS, so export a backup regularly.</p><button class="primary" id="offline">Prepare offline access</button><p id="offlineStatus" role="status" class="small"></p><button class="secondary" id="checkUpdate">Check for app updates</button></div><div class="panel"><h3>Back up your data</h3><p class="muted">Includes question progress, completed exams and any saved exam in progress.</p><div class="actions"><button class="secondary" id="backup">Export backup</button><label class="secondary import">Import backup<input id="restore" type="file" accept="application/json" hidden></label></div><p class="small">Importing replaces the data on this device after confirmation.</p></div><div class="panel"><h3>Sources</h3><p class="small">Public FCC Element 3 and 9 exam pools. Data adapted from the <a href="https://github.com/ullbergm/fcc-commercial-trainer">FCC Commercial Radio Trainer</a>. The historical pools may contain outdated equipment or regulatory terminology. Practice exam results are not official FCC certifications.</p><p class="small">High-yield mode prioritizes higher-weight topic groups, missed cards and unreviewed cards. It does not predict exact questions on your actual FCC exam.</p><p class="small">No account, ads, analytics or cloud sync. Exact past exams from version 1 cannot be recovered because that version did not retain them.</p></div></section>
+</main>
+<script src="app.js?v=2" defer></script>
+</body>
+</html>
